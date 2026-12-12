@@ -88,9 +88,9 @@ std::string fan_reset_text() {
 #endif
 
   if (stock >= FAN_TARGET_MIN && stock <= FAN_TARGET_MAX)
-    return "Back to the stock " + std::to_string(stock) + " °C";
+    return "Volta para o padrão de fábrica de " + std::to_string(stock) + " °C";
 
-  return "The stock target is not known yet";
+  return "O alvo de fábrica ainda não é conhecido";
 }
 
 std::string item_detail(const ToolboxItem &item) {
@@ -104,7 +104,7 @@ std::string item_detail(const ToolboxItem &item) {
     return text;
 
   if (is_toolbox_placeholder(item.id))
-    return std::string("Placeholder - ") + item.detail;
+    return std::string("Em breve - ") + item.detail;
 #endif
 
   return item.detail;
@@ -154,8 +154,8 @@ void append_item(XMLDocument &doc, XMLElement *list, const ToolboxItem &item,
     set_confirm(element, update_confirm_text);
 
   if (!strcmp(item.id, "id_dl_all_cheats"))
-    set_confirm(element, "Download every cheat? This can take a while, and "
-                         "it keeps going in the background.");
+    set_confirm(element, "Baixar todos os cheats? Pode demorar um pouco, e "
+                         "continua em segundo plano.");
 
   if (!strcmp(item.type, "list_item"))
     element->SetAttribute("value", list_value++);

@@ -238,8 +238,8 @@ int main() {
                   "overlay readings will not update");
 
   if (!path_exists(WELCOME_MARKER)) {
-    const int sent = notify("Welcome to " NAME_SYM NOTIFY_ACTION
-                            "Open The Toolbox" NOTIFY_ACTION "%s",
+    const int sent = notify("Bem-vindo ao " NAME_SYM NOTIFY_ACTION
+                            "Abrir o Toolbox" NOTIFY_ACTION "%s",
                             debug_settings_boot_uri());
 
     if (sent)

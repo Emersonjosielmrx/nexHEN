@@ -76,8 +76,8 @@ bool plugin_files(std::vector<PluginFile> &files) {
     files.push_back(
         {name, path,
          (entry->BoolAttribute("elf")
-              ? "Load into the game; ELF plugins remain until the game closes"
-              : "Load or unload in the running game") +
+              ? "Carregar no jogo; plugins ELF ficam até o jogo fechar"
+              : "Carregar ou descarregar no jogo aberto") +
              where,
          entry->BoolAttribute("loaded"), false,
          entry->BoolAttribute("auto_all"),
@@ -90,8 +90,8 @@ bool plugin_files(std::vector<PluginFile> &files) {
     bool auto_all = false;
     std::string automatic = plugin_auto_text(binding);
     std::string second_title = autoload
-                                   ? "Loads automatically with " + automatic
-                                   : "Load into the running game";
+                                   ? "Carrega automaticamente com " + automatic
+                                   : "Carregar no jogo aberto";
 
     if (!plugin_allows(binding, running))
       second_title += " · only for " + plugin_titles(binding);
@@ -141,7 +141,7 @@ autoload_titles(const std::vector<PluginFile> &files) {
         listed |= known.id == title;
 
       if (!listed)
-        titles.push_back({title, "Not installed"});
+        titles.push_back({title, "Não instalado"});
     }
   }
 
@@ -181,13 +181,13 @@ void append_autoload_titles(XMLDocument &doc, XMLElement *list) {
     row->SetAttribute("target_id", (kPluginAutoPage + key).c_str());
   };
 
-  add_title(kPluginEveryTitle, "Every title, including ones installed later");
+  add_title(kPluginEveryTitle, "Todos os jogos, inclusive os instalados depois");
 
   for (const InstalledTitle &title : autoload_titles(files)) {
     std::string detail = title.name;
 
     if (title.id == open)
-      detail += detail.empty() ? "Open now" : " · open now";
+      detail += detail.empty() ? "Aberto agora" : " · aberto agora";
 
     add_title(title.id, detail);
   }
@@ -216,9 +216,9 @@ void append_title_plugins(XMLDocument &doc, XMLElement *list,
 #endif
 
     add_row(doc, list, "toggle_switch", id, file.name,
-            scope == kPluginEveryTitle ? "Load by itself with every title"
-            : file.auto_all            ? "Already loads with every title"
-                            : "Load by itself when this title starts",
+            scope == kPluginEveryTitle ? "Carregar sozinho com todos os jogos"
+            : file.auto_all            ? "Já carrega com todos os jogos"
+                            : "Carregar sozinho quando este jogo abrir",
             "plugins")
         ->SetAttribute("value", on ? "1" : "0");
 
@@ -231,9 +231,9 @@ void append_title_plugins(XMLDocument &doc, XMLElement *list,
 
   if (!count)
     add_label(doc, list, "id_no_plugins_label",
-              known ? "No plugins found in " + display_dir(PLUGIN_DIR) +
-                          ", /data/plugins or plugins on a drive"
-                    : std::string("Plugin list loading; reopen Toolbox"));
+              known ? "Nenhum plugin encontrado em " + display_dir(PLUGIN_DIR) +
+                          ", /data/plugins ou plugins num disco"
+                    : std::string("Carregando lista de plugins; reabra o Toolbox"));
 }
 }
 
@@ -243,7 +243,7 @@ void append_plugins(XMLDocument &doc, XMLElement *list) {
 #ifdef __ORBIS__
   if (open)
     add_label(doc, list, "id_plugin_target",
-              "Running game: " + running_title_id());
+              "Jogo aberto: " + running_title_id());
 #endif
 #ifdef __PROSPERO__
   xml_files.clear();
@@ -255,8 +255,8 @@ void append_plugins(XMLDocument &doc, XMLElement *list) {
 
   if (!files.empty()) {
     XMLElement *row =
-        add_row(doc, list, "link", "id_plugin_auto", "Autoload",
-                "Choose the plugins each title loads", "autoload");
+        add_row(doc, list, "link", "id_plugin_auto", "Carregamento Automático",
+                "Escolha os plugins que cada jogo carrega", "autoload");
 
     row->SetAttribute("file",
                       (std::string(kPluginAutoFile) + "index.xml").c_str());
@@ -290,9 +290,9 @@ void append_plugins(XMLDocument &doc, XMLElement *list) {
 
   if (files.empty())
     add_label(doc, list, "id_no_plugins_label",
-              known ? "No plugins found in " + display_dir(PLUGIN_DIR) +
-                          ", /data/plugins or plugins on a drive"
-                    : std::string("Plugin list loading; reopen Toolbox"));
+              known ? "Nenhum plugin encontrado em " + display_dir(PLUGIN_DIR) +
+                          ", /data/plugins ou plugins num disco"
+                    : std::string("Carregando lista de plugins; reabra o Toolbox"));
 }
 
 std::vector<InstalledTitle> read_title_list() {
@@ -344,7 +344,7 @@ std::string plugin_auto_xml(const std::string &key) {
   const std::string page = kPluginAutoPage + key;
 
   if (key == "index") {
-    list = begin_settings_doc(doc, page.c_str(), "Plugin Autoload");
+    list = begin_settings_doc(doc, page.c_str(), "Carregamento Automático de Plugins");
     append_autoload_titles(doc, list);
   } else {
     const std::string scope = folded_title(key, true);

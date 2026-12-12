@@ -86,9 +86,9 @@ void append_payloads(XMLDocument &doc, XMLElement *list, bool automatic) {
     const std::string id = row_id(
         automatic ? kAutoPayloadPrefix : kPayloadPrefix, file.name, count);
     std::string second_title =
-        automatic       ? "Load this payload whenever " NAME_SYM " starts"
-        : file.autoload ? "Loads automatically with " NAME_SYM
-                        : "Start or stop this payload";
+        automatic       ? "Carregar este payload sempre que o " NAME_SYM " iniciar"
+        : file.autoload ? "Carrega automaticamente com o " NAME_SYM
+                        : "Iniciar ou parar este payload";
     const std::string folder = parent_dir(file.path);
 
     if (folder != display_dir(PAYLOAD_DIR))
@@ -118,9 +118,9 @@ void append_payloads(XMLDocument &doc, XMLElement *list, bool automatic) {
   if (!count)
     add_label(doc, list,
               automatic ? "id_no_auto_payloads_label" : "id_no_payloads_label",
-              known ? "No payloads found in " + display_dir(PAYLOAD_DIR) +
-                          ", /data/payloads or payloads on a drive"
-                    : std::string("Payload list loading; reopen Toolbox"));
+              known ? "Nenhum payload encontrado em " + display_dir(PAYLOAD_DIR) +
+                          ", /data/payloads ou payloads num disco"
+                    : std::string("Carregando lista de payloads; reabra o Toolbox"));
 }
 
 #ifdef __ORBIS__

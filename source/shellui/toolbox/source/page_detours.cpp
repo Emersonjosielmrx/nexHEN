@@ -176,7 +176,7 @@ void start_settings_detour(MonoObject *instance) {
 unsigned ps_plus_text_hook;
 static uint32_t ps_plus_panel;
 static constexpr const char *ps_plus_caption =
-    "Payloads, plugins, cheats, packages and settings";
+    "Payloads, plugins, cheats, pacotes e configurações";
 
 static void
 collect_labels(MonoObject *widget,
@@ -705,7 +705,7 @@ bool boot_helper_detour(MonoString *uri, int opt,
                         MonoString *titleIdForBootAction) {
   if (uri && Mono_to_String(uri).find("nexhenClose=1") != std::string::npos) {
     if (!ipc_send(EXIT_APP, {}))
-      notify("There is no running app to close");
+      notify("Não há app aberto para fechar");
 
     return true;
   }

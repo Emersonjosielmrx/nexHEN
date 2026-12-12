@@ -165,7 +165,7 @@ void run_clock_pass() {
 
   if (!rtc) {
     hen_log(WARN, "[Clock] This firmware has no clock wrapper");
-    ui_notify("The date and time could not be set");
+    ui_notify("Não foi possível acertar a data e a hora");
     return;
   }
 
@@ -174,6 +174,6 @@ void run_clock_pass() {
   bool done = fake ? set_local_time(rtc, {2025, 1, 1, 0, 0, 0, 0})
                    : seconds > 0 && set_network_time(rtc, seconds);
 
-  ui_notify(done ? "Date and time updated"
-                 : "The date and time could not be set");
+  ui_notify(done ? "Data e hora atualizadas"
+                 : "Não foi possível acertar a data e a hora");
 }

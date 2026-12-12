@@ -611,14 +611,14 @@ void sync_footer_hints() {
   const bool tabs = cheats && cheat_tab_count() > 1;
 
   set_scene_hint(scene.get(), "Square",
-                 queue_target(id).empty() ? nullptr : "Remove");
+                 queue_target(id).empty() ? nullptr : "Remover");
   set_scene_hint(scene.get(), "L1",
-                 tabs     ? "Previous File"
-                 : wanted ? "Move Up"
+                 tabs     ? "Arquivo Anterior"
+                 : wanted ? "Subir"
                           : nullptr);
   set_scene_hint(scene.get(), "R1",
-                 tabs     ? "Next File"
-                 : wanted ? "Move Down"
+                 tabs     ? "Próximo Arquivo"
+                 : wanted ? "Descer"
                           : nullptr);
 }
 

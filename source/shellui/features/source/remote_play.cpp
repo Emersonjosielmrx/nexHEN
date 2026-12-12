@@ -37,10 +37,10 @@ along with this program; see the file COPYING. If not, see
 void show_remote_play(MonoObject *scene, MonoObject *) {
   show_message_dialog(
       scene, "Remote Play",
-      "Remote Play is unlocked each time " NAME " loads.\n\nTo pair a "
-      "device, open Settings > Remote Play Connection Settings > Add Device "
-      "and enter the code shown there in your Remote Play app. The user's "
-      "account has to be activated first.",
+      "O Remote Play é liberado toda vez que o " NAME " carrega.\n\nPara parear um "
+      "aparelho, abra Configurações > Configurações da Conexão do Uso Remoto > Adicionar Dispositivo "
+      "e digite o código mostrado lá no app Remote Play. A conta do usuário "
+      "precisa estar ativada antes.",
       "OK");
 }
 

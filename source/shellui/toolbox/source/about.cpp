@@ -34,10 +34,10 @@ constexpr const char *credit_lines[] = {
     "idc   Joonie   Vortex   red_prig   Kernel Panic   TheMagịcalBlob",
     "Niels Lohmann   Lee Thomason   kokke   Lasse Collin   Igor Pavlov",
     "Tsuda Kageyu   Michael Maltsev   Andrey Unis   Vyacheslav Patkov",
-    "illusionyy   Bucanero   ... and everyone else <3"};
+    "illusionyy   Bucanero   ... e todos os outros <3"};
 
 constexpr const char *tester_lines[] = {
-    "Thank you to everyone who tested " NAME_SYM " on their consoles.",
+    "Obrigado a todos que testaram o " NAME_SYM " nos seus consoles.",
     "ArabPixel   kalaposfos   zReal   Grum   GOTAY   RaringM   Nobody64   "
     "Optus"};
 
@@ -70,9 +70,9 @@ void append_about_page(XMLDocument &doc, XMLElement *list, const char *page) {
   std::vector<std::string> lines;
 
   if (!strcmp(page, "id_credits")) {
-    lines.push_back(std::string("Thanks for choosing " NAME_SYM " ") +
+    lines.push_back(std::string("Obrigado por escolher o " NAME_SYM " ") +
                     version_name + " (build " + build_number +
-                    "), open-source by ItsJokerZz.");
+                    "), código aberto por ItsJokerZz.");
   } else if (!strcmp(page, "id_about_credits")) {
     lines.assign(std::begin(credit_lines), std::end(credit_lines));
   } else if (!strcmp(page, "id_about_testers")) {
@@ -98,14 +98,14 @@ void append_qr_text(XMLDocument &doc, XMLElement *list, const char *page) {
 #endif
 
   static const char *const lines[] = {
-      "Consider a small donation @ https://www.github.com/sponsors/ItsJokerZz "
+      "Considere uma pequena doação @ https://www.github.com/sponsors/ItsJokerZz "
       "<3",
-      "Found a bug? Please report it @ "
+      "Achou um erro? Relate em @ "
       "https://github.com/ItsJokerZz/nexHEN/issues",
-      "Feel free to hang out in the community Discord @ "
+      "Converse com a comunidade no Discord @ "
       "https://discord.gg/RjG4Whf",
-      "This is not a support focused server, so please report issues on the "
-      "GitHub Repository."};
+      "Esse servidor não é de suporte, então relate problemas no "
+      "repositório do GitHub."};
 
   list->SetAttribute("style", "center");
 

@@ -144,8 +144,8 @@ void append_cheats(XMLDocument &doc, XMLElement *list) {
 
   if (!count && running)
     add_label(doc, list, "id_cheats_empty",
-              "No cheats cached for this game. Use Download Cheats below to "
-              "fetch them.",
+              "Nenhum cheat salvo para este jogo. Use Baixar Cheats abaixo para "
+              "baixá-los.",
               true);
 
 #ifdef __PROSPERO__

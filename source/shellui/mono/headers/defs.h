@@ -512,7 +512,7 @@ inline const char *pui_ui3 = "Sce.PlayStation.PUI.UI3";
 inline constexpr const char *appsystem_namespace = "Sce.Vsh.ShellUI.AppSystem";
 inline constexpr const char *Sysinfo = "SystemSoftwareVersionInfo";
 inline constexpr const char *update_confirm_text =
-    "Download and install the latest " NAME "?";
+    "Baixar e instalar a versão mais recente do " NAME "?";
 
 #ifdef __PROSPERO__
 inline const char *SettingsPage_dec = "SettingPage";
