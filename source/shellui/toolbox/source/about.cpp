@@ -27,25 +27,25 @@ along with this program; see the file COPYING. If not, see
 
 namespace {
 constexpr const char *credit_lines[] = {
-    "LightningMods   John Tornblom   EchoStretch   Specter   Sleirsgoevy",
-    "earthonion   OSM (Master Odin)   SiSTRo   Flatz   qwertyoruiopz",
-    "fail0verflow   Kiwidog   ChendoChap   Drakmor   Buzzer-re   Znullptr",
-    "Al-Azif   BestPig   Sonic-Iso   zecoxao   SocraticBliss   Biorn1950",
-    "idc   Joonie   Vortex   red_prig   Kernel Panic   TheMagịcalBlob",
-    "Niels Lohmann   Lee Thomason   kokke   Lasse Collin   Igor Pavlov",
-    "Tsuda Kageyu   Michael Maltsev   Andrey Unis   Vyacheslav Patkov",
-    "illusionyy   Bucanero   ... e todos os outros <3"};
+    "Inovare Desbloqueio",
+    "Emerson Dev",
+    "WhatsApp: 91 98469-8653",
+    "Chame no WhatsApp para entrar no grupo",
+    "de suporte, bugs e sugestoes.",
+    "Doacoes via Pix (CPF): 91 98407-4247"};
+    // v6 removido
+    // v6 removido
 
 constexpr const char *tester_lines[] = {
-    "Obrigado a todos que testaram o " NAME_SYM " nos seus consoles.",
-    "ArabPixel   kalaposfos   zReal   Grum   GOTAY   RaringM   Nobody64   "
-    "Optus"};
+    "Para atualizar, abra pelo navegador do PS4:",
+    "emersonjosielmrx.github.io/inovare"};
+    // v6 removido
 
 constexpr const char *reference_lines[] = {
-    "etaHEN (+ its forks)   PS4-HEN   Orbis Toolbox",
-    "kstuff   NineS   OpenOrbis", "PS4/PS5 Payload SDK   elfldr   StubMaker",
-    "MinHook   nlohmann/json   TinyXML-2",
-    "tiny-AES-c   XZ Embedded   psdevwiki.com"};
+    "Inovare Desbloqueio - PS4 Jailbreak",
+    "Contato: Emerson Dev",
+    "WhatsApp e grupo: 91 98469-8653",
+    "Pix doacoes: 91 98407-4247"};
 
 void append_lines(XMLDocument &doc, XMLElement *list, const char *prefix,
                   const std::vector<std::string> &lines, bool centered = true) {
@@ -70,9 +70,9 @@ void append_about_page(XMLDocument &doc, XMLElement *list, const char *page) {
   std::vector<std::string> lines;
 
   if (!strcmp(page, "id_credits")) {
-    lines.push_back(std::string("Obrigado por escolher o " NAME_SYM " ") +
-                    version_name + " (build " + build_number +
-                    "), código aberto por ItsJokerZz.");
+    lines.push_back(std::string("Inovare Desbloqueio - PS4"));
+    lines.push_back(std::string("Emerson Dev  -  WhatsApp 91 98469-8653"));
+    lines.push_back(std::string("Pix para doacoes: 91 98407-4247"));
   } else if (!strcmp(page, "id_about_credits")) {
     lines.assign(std::begin(credit_lines), std::end(credit_lines));
   } else if (!strcmp(page, "id_about_testers")) {
@@ -98,14 +98,14 @@ void append_qr_text(XMLDocument &doc, XMLElement *list, const char *page) {
 #endif
 
   static const char *const lines[] = {
-      "Considere uma pequena doação @ https://www.github.com/sponsors/ItsJokerZz "
-      "<3",
-      "Achou um erro? Relate em @ "
-      "https://github.com/ItsJokerZz/nexHEN/issues",
-      "Converse com a comunidade no Discord @ "
-      "https://discord.gg/RjG4Whf",
-      "Esse servidor não é de suporte, então relate problemas no "
-      "repositório do GitHub."};
+      "Suporte, bugs e sugestoes:",
+      // v6 removido
+      "WhatsApp 91 98469-8653 (chame para entrar no grupo)",
+      // v6 removido
+      "Doacoes via Pix (CPF): 91 98407-4247",
+      // v6 removido
+      "Atualizar: emersonjosielmrx.github.io/inovare"};
+      // v6 removido
 
   list->SetAttribute("style", "center");
 
