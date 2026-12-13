@@ -308,8 +308,9 @@ inline constexpr ToolboxItem toolbox_items[] = {
      "Reinicia o " NAME " mantendo os payloads de serviço rodando", "sync"},
     {"", "id_nexhen_debug_settings", "Configurações de Depuração", "link",
      "Configurações de depuração do próprio console", "wrench"},
-    {"", "id_button_update_toolbox", "Atualizar " NAME_SYM, "button",
-     "Procura e instala atualizações", "update"},
+    // v6: botao de atualizar removido (atualizacao pelo link no Sobre)
+    // {"", "id_button_update_toolbox", "Atualizar " NAME_SYM, "button",
+    // "Procura e instala atualizações", "update"},
     {"", "id_credits", "Sobre", "setting_list", "Versão, créditos e suporte",
      "about"},
     {"id_credits", "id_about_credits", "Créditos", "setting_list",
